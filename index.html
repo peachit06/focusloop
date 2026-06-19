@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FocusLoop - 숏폼 사용 관리 서비스</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Custom Style Sheet -->
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <!-- Left Panel: Product Information & Landing for Desktop -->
+        <div class="info-panel">
+            <div class="info-header">
+                <div class="logo-wrapper">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">FocusLoop</span>
+                </div>
+            </div>
+            
+            <div class="info-content">
+                <h1 class="info-title">스마트폰 숏폼 중독 탈출,<br>집중을 다시 연결하다</h1>
+                <p class="info-desc">
+                    대학생과 청년층의 집중력 향상을 위한 실시간 디지털 라이프 습관 교정 플랫폼. 
+                    자극적인 숏폼 소비 패턴을 스스로 통제하고, AI 코치와 함께 나만의 완벽한 집중 루틴을 구축해 보세요.
+                </p>
+                
+                <div class="info-features">
+                    <div class="info-feature-item">
+                        <div class="feature-badge">
+                            <i class="fa-solid fa-chart-pie"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>숏폼 사용 정밀 통계 및 모니터링</h4>
+                            <p>유튜브 쇼츠, 인스타 릴스, 틱톡의 실행 횟수와 소비 시간을 수집하여 시각화합니다.</p>
+                        </div>
+                    </div>
+                    <div class="info-feature-item">
+                        <div class="feature-badge">
+                            <i class="fa-solid fa-ban"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>접근 제어 집중 타이머</h4>
+                            <p>목표 시간 동안 숏폼 앱 접근을 차단하고 방해 요인을 감지해 몰입감을 극대화합니다.</p>
+                        </div>
+                    </div>
+                    <div class="info-feature-item">
+                        <div class="feature-badge">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <div class="feature-text">
+                            <h4>AI 밀착 코칭 & 맞춤 루틴</h4>
+                            <p>사용자 고유의 도파민 분비 취약 시간대를 분석해 맞춤형 습관 개선안과 피드백을 제공합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-footer">
+                <p>© 2026 FocusLoop. All rights reserved.</p>
+                <p style="font-size: 11px; margin-top: 4px;">Designed for 2026130558 고효영 PRD</p>
+            </div>
+        </div>
+        
+        <!-- Right Panel: Simulated Phone Viewport -->
+        <div class="phone-panel">
+            <div class="phone-mockup">
+                <!-- Phone Status Bar -->
+                <div class="phone-status-bar">
+                    <span id="phone-clock">22:50</span>
+                    <div class="phone-notch"></div>
+                    <div class="status-icons">
+                        <i class="fa-solid fa-signal"></i>
+                        <i class="fa-solid fa-wifi"></i>
+                        <i class="fa-solid fa-battery-three-quarters"></i>
+                    </div>
+                </div>
+                
+                <div class="phone-screen">
+                    <!-- App Top Header (Visible only when logged in) -->
+                    <header class="app-header" id="app-header" style="display: none;">
+                        <div class="app-title">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                            <span id="header-title-text">FocusLoop</span>
+                        </div>
+                        <div class="header-actions">
+                            <button class="icon-btn" id="btn-logout" title="로그아웃">
+                                <i class="fa-solid fa-right-from-bracket"></i>
+                            </button>
+                        </div>
+                    </header>
+                    
+                    <!-- Screen Wrapper -->
+                    <div class="screen-wrapper">
+                        
+                        <!-- SCREEN 1: LOGIN & SIGNUP -->
+                        <div class="app-screen active" id="screen-login">
+                            <div class="welcome-logo">
+                                <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: white;">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
+                                </svg>
+                            </div>
+                            <h2 id="auth-title">FocusLoop</h2>
+                            <p class="subtitle" id="auth-subtitle">건강한 디지털 습관 형성 프로젝트</p>
+                            
+                            <!-- Login Container -->
+                            <div class="login-form" id="login-form-container">
+                                <div class="form-group">
+                                    <label class="form-label">이메일</label>
+                                    <input type="email" id="login-email" class="input-control" placeholder="example@univ.ac.kr">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">비밀번호</label>
+                                    <input type="password" id="login-password" class="input-control" placeholder="••••••••">
+                                </div>
+                                <button class="btn btn-primary" id="btn-submit-login" style="margin-top: 8px;">
+                                    <i class="fa-solid fa-arrow-right-to-bracket"></i> 로그인
+                                </button>
+                                
+                                <p style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 14px;">
+                                    계정이 없으신가요? <a href="#" id="link-goto-register" style="color: var(--neon-purple); font-weight: 600; text-decoration: none;">회원가입</a>
+                                </p>
+
+                                <div class="social-login-separator">
+                                    <span>또는 간편 로그인</span>
+                                </div>
+                                
+                                <div class="social-btn-group">
+                                    <button class="btn-social google" id="btn-login-google">
+                                        <i class="fa-brands fa-google"></i> Google
+                                    </button>
+                                    <button class="btn-social kakao" id="btn-login-kakao">
+                                        <i class="fa-solid fa-comment"></i> Kakao
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Register Container (Initially Hidden) -->
+                            <div class="login-form" id="register-form-container" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label">이메일 주소</label>
+                                    <input type="email" id="register-email" class="input-control" placeholder="example@univ.ac.kr">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">비밀번호</label>
+                                    <input type="password" id="register-password" class="input-control" placeholder="6자리 이상 입력">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label">비밀번호 확인</label>
+                                    <input type="password" id="register-confirm-password" class="input-control" placeholder="비밀번호 다시 입력">
+                                </div>
+                                <button class="btn btn-primary" id="btn-submit-register" style="margin-top: 8px; background: linear-gradient(135deg, var(--neon-cyan), #0891b2);">
+                                    <i class="fa-solid fa-user-plus"></i> 회원가입 완료
+                                </button>
+                                
+                                <p style="font-size: 11px; color: var(--text-secondary); text-align: center; margin-top: 14px;">
+                                    이미 계정이 있으신가요? <a href="#" id="link-goto-login" style="color: var(--neon-purple); font-weight: 600; text-decoration: none;">로그인</a>
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <!-- SCREEN 2: ONBOARDING SURVEY -->
+                        <div class="app-screen" id="screen-onboarding">
+                            <div class="progress-bar-container">
+                                <div class="progress-bar-fill" id="onboarding-progress"></div>
+                            </div>
+                            
+                            <!-- Step 1: Smartphone Usage Time -->
+                            <div class="quiz-step active" data-step="1">
+                                <h3>하루 평균 스마트폰<br>사용 시간은 얼마나 되나요?</h3>
+                                <p class="desc">현재 본인의 대략적인 일일 휴대폰 스크린 타임을 설정해 주세요.</p>
+                                <div class="range-slider">
+                                    <div class="range-val" id="val-usage-time">4시간</div>
+                                    <input type="range" id="input-usage-time" class="slider-control" min="1" max="15" value="4">
+                                </div>
+                                <button class="btn btn-primary" id="btn-onboard-next-1">다음 단계 <i class="fa-solid fa-chevron-right"></i></button>
+                            </div>
+                            
+                            <!-- Step 2: Main Short-form Platforms -->
+                            <div class="quiz-step" data-step="2">
+                                <h3>가장 긴 시간 동안 사용하는<br>숏폼 플랫폼은 무엇인가요?</h3>
+                                <p class="desc">가장 통제하기 어려운 플랫폼들을 선택해 주세요 (다중 선택 가능).</p>
+                                <div class="platform-grid">
+                                    <div class="platform-option tiktok" data-platform="tiktok">
+                                        <i class="fa-brands fa-tiktok"></i>
+                                        <span>틱톡</span>
+                                    </div>
+                                    <div class="platform-option reels" data-platform="reels">
+                                        <i class="fa-brands fa-instagram"></i>
+                                        <span>인스타 릴스</span>
+                                    </div>
+                                    <div class="platform-option shorts" data-platform="shorts">
+                                        <i class="fa-brands fa-youtube"></i>
+                                        <span>유튜브 쇼츠</span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-secondary" id="btn-onboard-prev-2"><i class="fa-solid fa-chevron-left"></i> 이전</button>
+                                    <button class="btn btn-primary" id="btn-onboard-next-2">다음 단계 <i class="fa-solid fa-chevron-right"></i></button>
+                                </div>
+                            </div>
+                            
+                            <!-- Step 3: Target Focus Time -->
+                            <div class="quiz-step" data-step="3">
+                                <h3>하루에 달성하고자 하는<br>목표 집중 시간은?</h3>
+                                <p class="desc">숏폼 앱 없이 순수 공부나 작업에 몰입하고 싶은 목표치입니다.</p>
+                                <div class="range-slider">
+                                    <div class="range-val" id="val-target-time">2시간</div>
+                                    <input type="range" id="input-target-time" class="slider-control" min="1" max="8" value="2">
+                                </div>
+                                <div style="display: flex; gap: 10px;">
+                                    <button class="btn btn-secondary" id="btn-onboard-prev-3"><i class="fa-solid fa-chevron-left"></i> 이전</button>
+                                    <button class="btn btn-primary" id="btn-onboard-complete">설정 완료 <i class="fa-solid fa-check"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- SCREEN 3: HOME DASHBOARD -->
+                        <div class="app-screen" id="screen-home">
+                            <div class="user-profile-summary">
+                                <div class="avatar" id="user-avatar">H</div>
+                                <div class="user-info-text">
+                                    <h4 id="user-display-name">고효영 님</h4>
+                                    <p>도파민 디톡스 모드로 오늘도 몰입하세요!</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Stats Cards -->
+                            <div class="glass-card purple-glow">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-award"></i> 오늘 하루 몰입 요약
+                                </div>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-val purple" id="stat-focus-time">0분</div>
+                                        <div class="stat-lbl">누적 집중 시간</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-val cyan" id="stat-focus-goal">2시간</div>
+                                        <div class="stat-lbl">일일 집중 목표</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Distraction Alert -->
+                            <div class="alert-box" id="warning-box">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <div class="alert-text">
+                                    <p>숏폼 위기 신호 감지</p>
+                                    <span id="warning-text">저녁 9:00 - 10:00 사이에 인스타 릴스 접속 빈도가 200% 증가합니다.</span>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-bullseye"></i> 숏폼 소비 억제 현황
+                                </div>
+                                <div class="stats-grid">
+                                    <div class="stat-item">
+                                        <div class="stat-val rose" id="stat-shortform-used">25분</div>
+                                        <div class="stat-lbl">숏폼 누적 사용</div>
+                                    </div>
+                                    <div class="stat-item">
+                                        <div class="stat-val green" id="stat-block-count">0회</div>
+                                        <div class="stat-lbl">숏폼 차단 횟수</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="btn btn-primary" id="btn-quick-focus">
+                                <i class="fa-solid fa-play"></i> 집중 모드 바로 시작하기
+                            </button>
+                        </div>
+                        
+                        <!-- SCREEN 4: FOCUS MODE -->
+                        <div class="app-screen" id="screen-focus">
+                            <h3 style="text-align: center; margin-bottom: 8px;">몰입 모드</h3>
+                            <p class="desc" style="text-align: center; font-size: 12px; margin-bottom: 12px;" id="focus-screen-desc">
+                                스마트폰 숏폼 접근이 자동으로 완전 차단됩니다.
+                            </p>
+                            
+                            <div class="timer-container">
+                                <div class="timer-circle-wrapper">
+                                    <svg class="timer-svg" width="200" height="200">
+                                        <circle class="timer-bg" cx="100" cy="100" r="90"></circle>
+                                        <circle class="timer-progress" id="timer-stroke" cx="100" cy="100" r="90"></circle>
+                                    </svg>
+                                    <div class="timer-inner-text">
+                                        <div class="timer-time" id="timer-display">25:00</div>
+                                        <div class="timer-label" id="timer-status">대기 중</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Duration Picker (Visible when stopped) -->
+                                <div class="form-group" id="focus-duration-picker" style="width: 80%; margin: 0 auto 20px;">
+                                    <label class="form-label" style="text-align: center;">집중 목표 시간 설정</label>
+                                    <select class="input-control" id="select-focus-time" style="text-align-last: center;">
+                                        <option value="1">1분 (테스트용)</option>
+                                        <option value="15">15분</option>
+                                        <option value="25" selected>25분 (뽀모도로)</option>
+                                        <option value="50">50분</option>
+                                        <option value="90">90분</option>
+                                    </select>
+                                </div>
+                                
+                                <div style="width: 100%; display: flex; gap: 12px; margin-top: 10px;">
+                                    <button class="btn btn-primary" id="btn-timer-action">
+                                        <i class="fa-solid fa-play"></i> 집중 시작
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Distraction Simulator (For Mock Testing) -->
+                            <div class="glass-card simulator-card" id="simulator-panel" style="display: none;">
+                                <div class="card-title" style="color: var(--neon-rose); margin-bottom: 8px;">
+                                    <i class="fa-solid fa-bug"></i> 방해 요인 모의 차단 테스트
+                                </div>
+                                <p style="font-size: 11px; color: var(--text-secondary); margin-bottom: 12px; line-height: 1.4;">
+                                    집중 모드 중 사용자가 스마트폰을 만지거나 숏폼 앱을 켰을 때의 차단 화면 작동을 모의로 테스트합니다.
+                                </p>
+                                <div class="simulator-btn-grid">
+                                    <button class="btn-sim" data-trigger="tiktok">틱톡 접속 시도</button>
+                                    <button class="btn-sim" data-trigger="reels">릴스 접속 시도</button>
+                                    <button class="btn-sim" data-trigger="shorts">쇼츠 접속 시도</button>
+                                    <button class="btn-sim" data-trigger="notification">SNS 알림 발생</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- SCREEN 5: ANALYTICS -->
+                        <div class="app-screen" id="screen-analytics">
+                            <h3>소비 분석 & 통계</h3>
+                            <p class="desc" style="font-size: 12px; margin-bottom: 16px;">내 스마트폰 숏폼 사용 패턴 정밀 데이터</p>
+                            
+                            <div class="glass-card">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-chart-pie"></i> 플랫폼별 사용 비중
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="platformChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-clock"></i> 시간대별 접속 빈도
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="timeChart"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card" style="margin-bottom: 24px;">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-chart-line"></i> 주간 몰입 달성 추이
+                                </div>
+                                <div class="chart-container">
+                                    <canvas id="trendChart"></canvas>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- SCREEN 6: AI 맞춤 피드백 -->
+                        <div class="app-screen" id="screen-ai">
+                            <h3>AI 맞춤 리포트</h3>
+                            <p class="desc" style="font-size: 12px; margin-bottom: 16px;">행동 통계를 기반으로 자동 설계된 솔루션</p>
+                            
+                            <div class="ai-coach-banner">
+                                <div class="coach-avatar">
+                                    <i class="fa-solid fa-robot"></i>
+                                </div>
+                                <div class="coach-speech-bubble" id="ai-main-feedback">
+                                    고효영 님, 최근 인스타 릴스 접속 횟수가 주간 전체 숏폼의 60%를 초과했습니다. 특히 밤 9시부터 11시 사이에 접속 통제가 가장 취약합니다. 집중 모드 예약 예방 기능을 켜시는 걸 강력히 권장합니다.
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card purple-glow">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-graduation-cap"></i> AI 추천 집중 루틴
+                                </div>
+                                <div class="routine-list" id="ai-routines">
+                                    <div class="routine-item">
+                                        <span class="routine-time-badge">20:45</span>
+                                        <div class="routine-desc">저녁 디톡스 집중 50분 (릴스 집중 예방)</div>
+                                    </div>
+                                    <div class="routine-item">
+                                        <span class="routine-time-badge">14:00</span>
+                                        <div class="routine-desc">오후 과제 몰입 25분 (유튜브 쇼츠 차단)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="glass-card">
+                                <div class="card-title">
+                                    <i class="fa-solid fa-comments"></i> AI 코치와 상담하기
+                                </div>
+                                <div class="chat-container-box">
+                                    <div class="chat-messages" id="chat-box">
+                                        <div class="msg ai">안녕하세요! 숏폼 조절에 어려움이 있거나, 스마트폰 중독 개선 루틴에 대해 궁금한 점을 질문해 보세요. (예: "밤에 숏폼을 자꾸 켜게 돼", "집중 모드를 성공하는 꿀팁 알려줘")</div>
+                                    </div>
+                                    <div class="chat-input-bar">
+                                        <input type="text" id="chat-user-input" class="chat-input" placeholder="메시지를 입력하세요...">
+                                        <button class="chat-send-btn" id="btn-chat-send">
+                                            <i class="fa-solid fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                    </div><!-- Screen Wrapper End -->
+                    
+                    <!-- App Bottom Navigation (Visible only when logged in) -->
+                    <nav class="app-nav" id="app-nav" style="display: none;">
+                        <div class="nav-item active" data-target="screen-home">
+                            <i class="fa-solid fa-house"></i>
+                            <span>홈</span>
+                        </div>
+                        <div class="nav-item" data-target="screen-focus">
+                            <i class="fa-solid fa-circle-play"></i>
+                            <span>집중</span>
+                        </div>
+                        <div class="nav-item" data-target="screen-analytics">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <span>통계</span>
+                        </div>
+                        <div class="nav-item" data-target="screen-ai">
+                            <i class="fa-solid fa-brain"></i>
+                            <span>AI 코칭</span>
+                        </div>
+                    </nav>
+                    
+                    <!-- FULLSCREEN BLOCKER OVERLAY (App Lock Screen Simulation) -->
+                    <div class="blocker-overlay" id="blocker-overlay">
+                        <div class="blocker-icon">
+                            <i class="fa-solid fa-lock"></i>
+                        </div>
+                        <h2>숏폼 차단 작동 중</h2>
+                        <p id="blocker-warning-desc">
+                            지금은 설정한 집중 몰입 시간입니다.<br>인스타 릴스 실행이 일시 제한되었습니다.
+                        </p>
+                        <div class="blocker-stats-box">
+                            <p style="font-size: 12px; margin-bottom: 4px;">집중 모드 중 차단 횟수</p>
+                            <span style="font-size: 24px;" id="blocker-session-count">1회</span>
+                        </div>
+                        <button class="btn btn-accent" id="btn-close-blocker">
+                            집중 화면으로 돌아가기
+                        </button>
+                    </div>
+                    
+                    <!-- Toast Notification Overlay -->
+                    <div class="toast" id="toast-notify">
+                        <i class="fa-solid fa-circle-check" id="toast-icon"></i>
+                        <div class="toast-content">
+                            <h5 id="toast-title">알림</h5>
+                            <p id="toast-desc">내용</p>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- Application Script -->
+    <script src="./app.js"></script>
+</body>
+</html>
